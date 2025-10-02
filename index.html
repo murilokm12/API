@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Consulta CEP simples</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/style.css" rel="stylesheet">
+  </head>
+  <body>
+
+  <h1>Consulta CEP</h1>
+  
+  <input id="cep" placeholder="Digite o CEP" />
+  <button id="btnBuscar">Buscar</button>
+  
+  <p id="resultado"></p>
+  
+  <script>
+    document.getElementById("btnBuscar").onclick = function () {
+      let cep = document.getElementById("cep").value;
+      fetch("https://viacep.com.br/ws/" + cep + "/json/")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("resultado").textContent = data.logradouro;
+        });
+    };
+  </script>
+  </body>
+  </html>
+  
+
+
